@@ -1,0 +1,174 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f7eee3, #e8d8c5);
+    font-family: 'DM Sans', sans-serif;
+    color: #554438;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 700px;
+    min-height: 100vh;
+    padding: 45px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.intro {
+    margin-bottom: 55px;
+}
+
+.intro p:first-child {
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #a08065;
+    margin-bottom: 12px;
+}
+
+.intro h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 4.5rem);
+    color: #77553f;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    font-size: 15px;
+    color: #917a67;
+}
+
+.envelope-container {
+    width: 320px;
+    height: 220px;
+    perspective: 1000px;
+    margin-bottom: 35px;
+}
+
+.envelope {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #c99f78;
+    border-radius: 5px;
+}
+
+.letter {
+    position: absolute;
+    width: 90%;
+    height: 190px;
+    left: 5%;
+    bottom: 5px;
+    padding: 22px 18px;
+    background: #fffdf7;
+    border-radius: 5px;
+    z-index: 2;
+    text-align: left;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    transition: transform 1s ease;
+    overflow: hidden;
+}
+
+.letter h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    margin-bottom: 12px;
+    color: #77553f;
+}
+
+.letter p {
+    font-size: 11px;
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #d9b18b;
+    clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%);
+    z-index: 3;
+    border-radius: 5px;
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: #b98d68;
+    clip-path: polygon(0 0, 100% 0, 50% 62%);
+    transform-origin: top;
+    transition: transform 0.8s ease;
+    z-index: 4;
+}
+
+button {
+    border: none;
+    padding: 14px 30px;
+    background: #89664c;
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 5px 15px rgba(90, 60, 40, 0.15);
+}
+
+button:hover {
+    background: #6f503b;
+    transform: translateY(-3px);
+}
+
+.footer {
+    margin-top: 35px;
+    font-size: 12px;
+    color: #a18b78;
+}
+
+/* Envelope opening */
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .letter {
+    transform: translateY(-130px);
+    z-index: 5;
+}
+
+@media (max-width: 400px) {
+    .envelope-container {
+        width: 290px;
+    }
+
+    .letter {
+        padding: 17px 14px;
+    }
+
+    .letter p {
+        font-size: 10px;
+    }
+}
